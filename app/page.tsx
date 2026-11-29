@@ -1,5 +1,6 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
+import Marquee from "@/components/Marquee";
 import Portfolio from "@/components/Portfolio";
 import Backstage from "@/components/Backstage";
 import About from "@/components/About";
@@ -13,6 +14,8 @@ export default function Home() {
       <main>
         {/* 1. Foto & audiovisual em primeiro lugar */}
         <Hero />
+        {/* Faixa de transição: double marquee ligado à rolagem */}
+        <Marquee />
         {/* 2. Vitrine com filtros + lightbox */}
         <Portfolio />
         {/* 3. Diferencial: desenvolvimento full-stack */}

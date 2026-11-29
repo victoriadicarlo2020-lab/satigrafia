@@ -51,6 +51,22 @@ body {
   filter: grayscale(0) contrast(1.05) brightness(1);
 }
 
+/* Texto só com contorno (usado na headline do Hero) */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 0.022em var(--color-paper);
+  transition: color 400ms ease, -webkit-text-stroke-color 400ms ease;
+}
+.text-outline:hover {
+  color: var(--color-amber);
+  -webkit-text-stroke-color: var(--color-amber);
+}
+
+/* Fade nas pontas do marquee */
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

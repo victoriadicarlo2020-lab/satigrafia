@@ -20,11 +20,23 @@ npm run build    # build de produção
 | Ordem das seções | `app/page.tsx` |
 
 ### Seções (`components/`)
-1. `Hero.tsx` — Fotografia & Audiovisual + botões de ação
-2. `Portfolio.tsx` + `Lightbox.tsx` — filtros por categoria e modal com ficha técnica
-3. `Backstage.tsx` — Sites, sistemas & IA, com o case da Cato Mídias
-4. `About.tsx` — trajetória + "Com quem falar" (Cael x Cato Mídias)
-5. `Contact.tsx` — seletor de serviço que abre o WhatsApp com a mensagem pronta
+1. `Hero.tsx` — headline assimétrica animada; pílulas que levam a Trabalhos já filtrando
+2. `Marquee.tsx` — faixa dupla que corre em sentidos opostos e acelera com a rolagem
+3. `Portfolio.tsx` + `Lightbox.tsx` — filtros por categoria e modal com ficha técnica
+4. `Backstage.tsx` — Sites, sistemas & IA (texto com efeito de escrita, cards vivos) e o case da Cato com `CatoEmblem.tsx` (emblema giratório)
+5. `About.tsx` — trajetória, ferramentas com nota didática e "Com quem falar"
+6. `Contact.tsx` — card glass, seletor de serviço e prévia em balão de chat → WhatsApp
+
+Apoio: `Typewriter.tsx` (efeito de escrita ao entrar na tela) e `lib/events.ts` (pílulas do Hero → filtro do portfólio).
+
+### Logo da Cato Mídias
+`public/logo-cato.png` foi recortada do portfólio em PDF. Para usar o arquivo oficial, substitua
+por um PNG com fundo transparente com o mesmo nome. Se o arquivo faltar, o site mostra um
+emblema em SVG no lugar.
+
+### Textos para revisar
+As notas didáticas das ferramentas ("o que é" / "como eu uso") ficam no array `TOOLS` em
+`components/About.tsx`. Ajuste o "como eu uso" com exemplos reais seus.
 
 ## Imagens
 As fotos em `public/portfolio/` foram recortadas dos PDFs de portfólio, então estão em

@@ -22,7 +22,11 @@ export default function Lightbox({ projects, index, onClose, onChange, labelOf }
   const total = projects.length;
 
   // Volta para a primeira foto sempre que troca de projeto
-  useEffect(() => setImg(0), [index]);
+  const [prevIndex, setPrevIndex] = useState(index);
+  if (index !== prevIndex) {
+    setPrevIndex(index);
+    setImg(0);
+  }
 
   const go = useCallback(
     (dir: 1 | -1) => {

@@ -4,22 +4,27 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, Bot, Globe, Workflow } from "lucide-react";
 import { CATO_SITE, whatsappLink } from "@/lib/site";
 import { SectionLabel } from "./ui";
+import Typewriter from "./Typewriter";
+import CatoEmblem from "./CatoEmblem";
 
 const SERVICES = [
   {
     icon: Globe,
     title: "Sites completos",
     text: "Front-end e back-end. Site institucional, portfólio ou página de vendas, publicado com domínio próprio.",
+    message: "Olá, Cael! Vim pelo site e quero orçar um site completo.",
   },
   {
     icon: Workflow,
     title: "Sistemas sob medida",
     text: "Ferramentas internas para organizar pedidos, agenda, clientes ou estoque — feitas para o jeito que o seu negócio já trabalha.",
+    message: "Olá, Cael! Vim pelo site e quero orçar um sistema sob medida.",
   },
   {
     icon: Bot,
     title: "Automações com IA",
     text: "Tarefas repetitivas resolvidas por inteligência artificial: respostas, triagem de mensagens, geração de conteúdo e integrações entre ferramentas.",
+    message: "Olá, Cael! Vim pelo site e quero orçar uma automação com IA.",
   },
 ];
 
@@ -33,31 +38,56 @@ export default function Backstage() {
             <h2 className="font-display text-4xl font-black uppercase leading-[0.95] tracking-tight md:text-6xl">
               Sites, sistemas <span className="text-amber">&amp;</span> IA
             </h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">
-              Além da câmera, eu programo. Sou desenvolvedor full-stack: planejo, desenho e
-              codifico o projeto inteiro, do visual ao servidor.
-            </p>
-            <p className="mt-4 max-w-md leading-relaxed text-muted">
-              A vantagem de juntar as duas coisas: o mesmo profissional cuida da imagem, do texto e
-              do código. Menos gente no meio, menos retrabalho.
-            </p>
+            <Typewriter
+              className="mt-6 max-w-md space-y-4"
+              paragraphs={[
+                {
+                  text: "Além da câmera, eu programo. Sou desenvolvedor full-stack: planejo, desenho e codifico o projeto inteiro, do visual ao servidor.",
+                  className: "text-lg leading-relaxed text-muted",
+                },
+                {
+                  text: "A vantagem de juntar as duas coisas: o mesmo profissional cuida da imagem, do texto e do código. Menos gente no meio, menos retrabalho.",
+                  className: "leading-relaxed text-muted",
+                },
+              ]}
+            />
           </div>
 
+          {/* Cards vivos: acendem no hover e abrem o WhatsApp com o serviço */}
           <ul className="grid gap-3 sm:grid-cols-3 lg:col-span-7 lg:grid-cols-1">
-            {SERVICES.map(({ icon: Icon, title, text }, i) => (
+            {SERVICES.map(({ icon: Icon, title, text, message }, i) => (
               <motion.li
                 key={title}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: 0.5, delay: i * 0.08 }}
-                className="flex flex-col gap-4 rounded-sm border border-line bg-ink p-5 lg:flex-row lg:items-start lg:gap-6 lg:p-6"
               >
-                <Icon className="size-6 shrink-0 text-amber" strokeWidth={1.5} />
-                <div>
-                  <h3 className="font-display text-lg font-extrabold">{title}</h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">{text}</p>
-                </div>
+                <motion.a
+                  href={whatsappLink(message)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ y: -6 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 22 }}
+                  className="group relative flex h-full flex-col gap-4 overflow-hidden rounded-2xl border border-line bg-ink p-5 outline-none transition-[border-color,box-shadow] duration-300 hover:border-amber hover:shadow-[0_0_0_1px_rgba(245,158,11,0.35),0_22px_50px_-22px_rgba(245,158,11,0.5)] focus-visible:border-amber lg:flex-row lg:items-start lg:gap-6 lg:p-6"
+                >
+                  {/* brilho radial que acende no hover */}
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-amber/0 blur-3xl transition-colors duration-500 group-hover:bg-amber/20"
+                  />
+                  <span className="relative grid size-11 shrink-0 place-items-center rounded-xl border border-line text-amber transition-all duration-300 group-hover:scale-110 group-hover:border-amber group-hover:bg-amber group-hover:text-ink group-hover:shadow-[0_0_24px_-2px_rgba(245,158,11,0.7)]">
+                    <Icon className="size-5" strokeWidth={1.75} />
+                  </span>
+                  <div className="relative flex-1">
+                    <h3 className="flex items-center justify-between gap-2 font-display text-lg font-extrabold">
+                      {title}
+                      <ArrowUpRight className="size-4 -translate-x-1 translate-y-1 text-amber opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100" />
+                    </h3>
+                    <p className="mt-1 text-sm leading-relaxed text-muted transition-colors group-hover:text-paper/80">{text}</p>
+                  </div>
+                </motion.a>
               </motion.li>
             ))}
           </ul>
@@ -69,38 +99,20 @@ export default function Backstage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.6 }}
-          className="mt-16 grid overflow-hidden rounded-sm border border-line bg-ink lg:grid-cols-2"
+          className="mt-16 grid overflow-hidden rounded-2xl border border-line bg-ink lg:grid-cols-2"
         >
-          {/* Janela de navegador */}
-          <a
-            href={CATO_SITE}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group block border-b border-line p-5 lg:border-b-0 lg:border-r md:p-8"
-            aria-label="Abrir o site da Cato Mídias em nova aba"
-          >
-            <div className="overflow-hidden rounded-md border border-line bg-card">
-              <div className="flex items-center gap-2 border-b border-line px-3 py-2.5">
-                <span className="size-2.5 rounded-full bg-line" />
-                <span className="size-2.5 rounded-full bg-line" />
-                <span className="size-2.5 rounded-full bg-line" />
-                <span className="ml-3 flex-1 truncate rounded bg-ink px-3 py-1 font-mono text-xs text-muted">
-                  realliving.website
-                </span>
-              </div>
-              <div className="relative grid aspect-[16/10] place-items-center bg-[#FCA001] p-6">
-                {/* Cores da marca Cato Mídias */}
-                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-[#B70223]" />
-                <div className="relative text-center text-ink">
-                  <p className="font-display text-4xl font-black uppercase tracking-tight md:text-6xl">Cato</p>
-                  <p className="font-mono text-xs uppercase tracking-[0.3em]">Mídias</p>
-                </div>
-                <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-ink px-3 py-1.5 text-xs font-semibold text-paper transition group-hover:bg-paper group-hover:text-ink">
-                  Abrir site <ArrowUpRight className="size-3.5" />
-                </span>
-              </div>
-            </div>
-          </a>
+          {/* Fundo escuro com brilho radial âmbar + emblema giratório */}
+          <div className="relative grid min-h-[26rem] place-items-center overflow-clip border-b border-line bg-[#0F0F0F] px-6 pb-16 pt-10 lg:border-b-0 lg:border-r">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(245,158,11,0.16),transparent_60%)]"
+            />
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(to_right,#f5f5f5_1px,transparent_1px),linear-gradient(to_bottom,#f5f5f5_1px,transparent_1px)] [background-size:32px_32px] [mask-image:radial-gradient(circle_at_center,black,transparent_70%)]"
+            />
+            <CatoEmblem />
+          </div>
 
           <div className="flex flex-col p-6 md:p-10">
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-amber">Case · Web</p>

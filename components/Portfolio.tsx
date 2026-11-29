@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus } from "lucide-react";
@@ -8,6 +8,7 @@ import { CATEGORIES, PROJECTS, type CategoryId, type Project } from "@/lib/proje
 import Lightbox from "./Lightbox";
 import WebCover from "./WebCover";
 import { SectionLabel } from "./ui";
+import { FILTER_EVENT } from "@/lib/events";
 
 type Filter = "todos" | CategoryId;
 
@@ -16,6 +17,19 @@ const labelOf = (id: CategoryId) => CATEGORIES.find((c) => c.id === id)?.label ?
 export default function Portfolio() {
   const [filter, setFilter] = useState<Filter>("todos");
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  // Pílulas do Hero mandam filtrar uma categoria
+  useEffect(() => {
+    const onFilter = (e: Event) => {
+      const id = (e as CustomEvent<CategoryId>).detail;
+      if (CATEGORIES.some((c) => c.id === id)) {
+        setFilter(id);
+        setOpenIndex(null);
+      }
+    };
+    window.addEventListener(FILTER_EVENT, onFilter);
+    return () => window.removeEventListener(FILTER_EVENT, onFilter);
+  }, []);
 
   const list = useMemo(
     () => (filter === "todos" ? PROJECTS : PROJECTS.filter((p) => p.categories.includes(filter))),
