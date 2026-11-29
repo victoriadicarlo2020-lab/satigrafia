@@ -4,13 +4,11 @@ import {
   motion,
   useAnimationFrame,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   useVelocity,
 } from "framer-motion";
-import { useRef } from "react";
 
 const ROW_1 = [
   "Desde 2021 na área criativa",
@@ -41,8 +39,9 @@ const wrap = (min: number, max: number, v: number) => {
 };
 
 /**
- * Fileira que corre sozinha e acelera conforme a velocidade da rolagem.
- * baseVelocity em % da largura de uma cópia por segundo (negativo = vai pra esquerda).
+ * Fileira em loop infinito: corre sempre, mesmo com a página parada.
+ * A direção é fixa (negativo = esquerda, positivo = direita); a rolagem só acelera, nunca inverte.
+ * baseVelocity em % da largura de uma cópia por segundo.
  */
 function Row({
   items,
@@ -53,25 +52,20 @@ function Row({
   baseVelocity: number;
   variant: "display" | "mono";
 }) {
-  const reduce = useReducedMotion();
   const baseX = useMotionValue(0);
   const { scrollY } = useScroll();
   const scrollVelocity = useVelocity(scrollY);
   const smoothVelocity = useSpring(scrollVelocity, { damping: 50, stiffness: 400 });
-  const boost = useTransform(smoothVelocity, [0, 1000], [0, 4], { clamp: false });
-  const direction = useRef(1);
+  // rolar para qualquer lado dá um empurrão extra de velocidade (até 3x)
+  const boost = useTransform(smoothVelocity, (v) => Math.min(Math.abs(v) / 1000, 1) * 3);
 
   const copyPct = 100 / COPIES;
   const x = useTransform(baseX, (v) => `${wrap(-copyPct, 0, v)}%`);
 
   useAnimationFrame((_, delta) => {
-    if (reduce) return;
-    let move = direction.current * baseVelocity * (delta / 1000);
-    // rolar para cima inverte, rolar para baixo mantém — as fileiras seguem opostas entre si
-    const b = boost.get();
-    if (b < 0) direction.current = -1;
-    else if (b > 0) direction.current = 1;
-    move += direction.current * move * b;
+    // limita o passo para não dar "pulo" ao voltar de outra aba
+    const dt = Math.min(delta, 64) / 1000;
+    const move = baseVelocity * (1 + boost.get()) * dt;
     baseX.set(baseX.get() + move * (copyPct / 100));
   });
 
@@ -112,9 +106,9 @@ export default function Marquee() {
         {ROW_1.join(", ")}. Especialidades: {ROW_2.join(", ")}.
       </p>
       <div aria-hidden className="space-y-3 md:space-y-4">
-        <Row items={ROW_1} baseVelocity={-3} variant="display" />
+        <Row items={ROW_1} baseVelocity={-2} variant="display" />
         <div className="mx-auto h-px max-w-7xl bg-line" />
-        <Row items={ROW_2} baseVelocity={4} variant="mono" />
+        <Row items={ROW_2} baseVelocity={5} variant="mono" />
       </div>
     </section>
   );
