@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform, type Variants } from "framer-motion";
 import { ArrowDown, ArrowDownRight, ArrowUpRight } from "lucide-react";
@@ -61,6 +61,28 @@ export default function Hero() {
   const photoY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 80]);
   const titleY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -40]);
 
+  // VISUAL cresce até ocupar a mesma largura de FOTOGRAFIA, sem sobrar espaço
+  const topRef = useRef<HTMLSpanElement>(null);
+  const visualRef = useRef<HTMLSpanElement>(null);
+  const [visualSize, setVisualSize] = useState(0);
+  useLayoutEffect(() => {
+    const fit = () => {
+      const top = topRef.current;
+      const vis = visualRef.current;
+      if (!top || !vis) return;
+      const scale = (vis.parentElement && parseFloat(getComputedStyle(vis.parentElement).fontSize)) || 1;
+      const base = parseFloat(getComputedStyle(top).fontSize) || 1;
+      // largura do VISUAL em 1em = largura atual / (tamanho atual / tamanho base)
+      const natural = vis.offsetWidth / (scale / base);
+      if (natural > 0) setVisualSize(top.offsetWidth / natural);
+    };
+    fit();
+    document.fonts?.ready.then(fit);
+    const ro = new ResizeObserver(fit);
+    if (topRef.current) ro.observe(topRef.current);
+    return () => ro.disconnect();
+  }, []);
+
   return (
     <section ref={ref} id="topo" className="relative overflow-clip pt-16">
       {/* brilho âmbar de fundo, bem discreto */}
@@ -84,47 +106,30 @@ export default function Hero() {
             Cael · @satigrafia · Ribeirão Preto – SP
           </motion.p>
 
-          {/* Headline assimétrica: o leitor de tela lê só o aria-label */}
+          {/* Headline em 3 linhas: FOTOGRAFIA / AUDIO —— / VISUAL (ajustada à largura de FOTOGRAFIA) */}
           <h1
-            aria-label="Fotografia & Audiovisual"
+            aria-label="Fotografia Audiovisual"
             className="font-display text-[clamp(2.7rem,12.5vw,4.8rem)] font-black uppercase leading-[0.84] tracking-[-0.045em] lg:text-[clamp(4.2rem,6.6vw,6.6rem)]"
           >
-            <span aria-hidden className="block">
-              <SplitLine text="Fotografia" delay={0.1} />
+            <span aria-hidden className="inline-block max-w-full">
+              <span ref={topRef} className="block w-fit">
+                <SplitLine text="Fotografia" delay={0.1} />
+              </span>
 
-              <span className="my-[0.08em] flex items-center gap-[0.18em] pl-[9%]">
-                <motion.span
-                  initial={{ scale: 0, rotate: -120, opacity: 0 }}
-                  animate={{ scale: 1, rotate: 0, opacity: 1 }}
-                  transition={{ duration: 1, delay: 0.55, ease: EASE }}
-                  className="inline-block text-[1.05em] leading-none text-amber"
-                >
-                  &amp;
-                </motion.span>
+              <span className="flex items-center gap-[0.14em]">
+                <SplitLine text="Audio" delay={0.4} className="w-fit" />
                 <motion.span
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: 1 }}
-                  transition={{ duration: 1.1, delay: 0.8, ease: EASE }}
-                  className="h-[0.045em] max-w-[11rem] flex-1 origin-left bg-amber"
+                  transition={{ duration: 1.1, delay: 0.75, ease: EASE }}
+                  className="mb-[0.06em] h-[0.07em] flex-1 origin-left rounded-full bg-amber"
                 />
-                <motion.span
-                  {...fadeUp(1.1)}
-                  className="hidden font-mono text-[11px] font-normal normal-case tracking-[0.18em] text-muted sm:inline"
-                >
-                  foto · vídeo · direção
-                </motion.span>
               </span>
 
-              <SplitLine text="Audio" delay={0.45} className="text-outline w-fit pl-[24%] sm:pl-[30%]" />
-
-              <span className="flex items-end gap-4 pl-[3%]">
-                <SplitLine text="visual" delay={0.65} />
-                <motion.span
-                  {...fadeUp(1.25)}
-                  className="mb-[0.5em] hidden rotate-[-90deg] font-mono text-[10px] font-normal tracking-[0.2em] text-amber md:inline-block"
-                >
-                  RP—SP
-                </motion.span>
+              <span className="block w-fit leading-[0.8]" style={{ fontSize: visualSize ? `${visualSize}em` : undefined }}>
+                <span ref={visualRef} className="block w-fit">
+                  <SplitLine text="Visual" delay={0.6} />
+                </span>
               </span>
             </span>
           </h1>
