@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import Image from "next/image";
 import {
   motion,
@@ -21,8 +21,16 @@ const RING_TEXT = "CATO MÍDIAS · FOTO · VÍDEO · DESIGN · SOCIAL MEDIA · "
  * - No hover acelera e inclina seguindo o mouse. Clique abre o site.
  * - Logo oficial: /public/logo-cato.png. Se o arquivo faltar, entra o fallback em SVG.
  */
-export default function CatoEmblem() {
+type Props = {
+  /** "link" (padrão): emblema clicável que abre o site. "cover": só a animação, para usar dentro de cards/botões. */
+  variant?: "link" | "cover";
+  /** Classes de tamanho do disco. */
+  sizeClassName?: string;
+};
+
+export default function CatoEmblem({ variant = "link", sizeClassName = "size-64 md:size-72" }: Props) {
   const reduce = useReducedMotion();
+  const ringId = `cato-ring-${useId().replace(/:/g, "")}`;
   const [logoOk, setLogoOk] = useState(true);
   const hover = useRef(false);
   const speed = useRef(14); // graus por segundo
@@ -40,7 +48,7 @@ export default function CatoEmblem() {
     angle.set(angle.get() + (speed.current * delta) / 1000);
   });
 
-  const onMove = (e: React.PointerEvent<HTMLAnchorElement>) => {
+  const onMove = (e: React.PointerEvent<HTMLElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width - 0.5;
     const py = (e.clientY - r.top) / r.height - 0.5;
@@ -48,25 +56,21 @@ export default function CatoEmblem() {
     tiltX.set(-py * 24);
   };
 
-  return (
-    <a
-      href={CATO_SITE}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Abrir o site da Cato Mídias (realliving.website) em nova aba"
-      onPointerEnter={() => (hover.current = true)}
-      onPointerLeave={() => {
-        hover.current = false;
-        tiltX.set(0);
-        tiltY.set(0);
-      }}
-      onPointerMove={onMove}
-      className="group relative grid place-items-center rounded-full outline-none [perspective:900px] focus-visible:ring-2 focus-visible:ring-amber"
-    >
+  const pointer = {
+    onPointerEnter: () => (hover.current = true),
+    onPointerLeave: () => {
+      hover.current = false;
+      tiltX.set(0);
+      tiltY.set(0);
+    },
+    onPointerMove: onMove,
+  };
+
+  const disc = (
       <motion.div
         style={{ rotateX: tiltX, rotateY: tiltY }}
-        whileTap={{ scale: 0.95 }}
-        className="relative grid size-64 place-items-center [transform-style:preserve-3d] md:size-72"
+        whileTap={variant === "link" ? { scale: 0.95 } : undefined}
+        className={`relative grid place-items-center [transform-style:preserve-3d] ${sizeClassName}`}
       >
         {/* halo */}
         <div className="absolute inset-6 rounded-full bg-amber/0 blur-2xl transition-colors duration-500 group-hover:bg-amber/25" />
@@ -74,12 +78,12 @@ export default function CatoEmblem() {
         {/* anel de texto */}
         <motion.svg style={{ rotate: angle }} viewBox="0 0 200 200" className="absolute inset-0 size-full" aria-hidden>
           <defs>
-            <path id="cato-ring" d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0" />
+            <path id={ringId} d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0" />
           </defs>
           <circle cx="100" cy="100" r="97" fill="none" stroke="rgba(245,158,11,0.25)" strokeWidth="0.6" />
           <circle cx="100" cy="100" r="72" fill="none" stroke="rgba(245,158,11,0.18)" strokeWidth="0.6" strokeDasharray="2 4" />
           <text className="fill-amber/80 font-mono text-[9.2px] uppercase tracking-[0.32em] transition-colors group-hover:fill-amber">
-            <textPath href="#cato-ring" textLength="524" lengthAdjust="spacing">{RING_TEXT}</textPath>
+            <textPath href={`#${ringId}`} textLength="524" lengthAdjust="spacing">{RING_TEXT}</textPath>
           </text>
         </motion.svg>
 
@@ -103,6 +107,27 @@ export default function CatoEmblem() {
           )}
         </motion.div>
       </motion.div>
+  );
+
+  if (variant === "cover") {
+    // sem "group" próprio: herda o hover do card que envolve o emblema
+    return (
+      <div aria-hidden {...pointer} className="relative grid place-items-center [perspective:900px]">
+        {disc}
+      </div>
+    );
+  }
+
+  return (
+    <a
+      href={CATO_SITE}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Abrir o site da Cato Mídias (realliving.website) em nova aba"
+      {...pointer}
+      className="group relative grid place-items-center rounded-full outline-none [perspective:900px] focus-visible:ring-2 focus-visible:ring-amber"
+    >
+      {disc}
 
       <span className="absolute -bottom-2 inline-flex translate-y-full items-center gap-1 rounded-full border border-line bg-ink px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-muted transition-colors group-hover:border-amber group-hover:text-amber">
         realliving.website <ArrowUpRight className="size-3" />
