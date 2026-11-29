@@ -134,7 +134,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
           alt=""
           fill
           sizes="(min-width: 1024px) 33vw, 50vw"
-          className="lowkey object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+          className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
         />
       ) : (
         <WebCover />
