@@ -30,7 +30,7 @@ npm run build    # build de produção
 Apoio: `Typewriter.tsx` (efeito de escrita ao entrar na tela) e `lib/events.ts` (pílulas do Hero → filtro do portfólio).
 
 ### Logo da Cato Mídias
-`public/logo-cato.png` foi recortada do portfólio em PDF. Para usar o arquivo oficial, substitua
+`public/logo-cato.png` foi recortada do portfólio em PDF (e comprimida para ~22 KB). Para usar o arquivo oficial, substitua
 por um PNG com fundo transparente com o mesmo nome. Se o arquivo faltar, o site mostra um
 emblema em SVG no lugar.
 
@@ -51,3 +51,8 @@ array `images` dele em `lib/projects.ts`. A primeira imagem é a capa.
 2. Em Vercel → Settings → Environment Variables, crie `NEXT_PUBLIC_SITE_URL` com o domínio final
    (ex.: `https://satigrafia.com.br`) — usado nas prévias de link (Open Graph).
 3. Em Vercel → Domains, adicione o domínio e copie os registros DNS indicados para o painel da Hostinger.
+
+## SEO
+`app/robots.ts` e `app/sitemap.ts` usam o mesmo `NEXT_PUBLIC_SITE_URL`. Se um dia entrar uma página
+interna ou de proposta comercial, coloque no `metadata` dela:
+`robots: { index: false, follow: false }`.
