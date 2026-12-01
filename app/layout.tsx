@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Archivo, Inter, JetBrains_Mono } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const display = Archivo({
@@ -20,7 +21,7 @@ const code = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(SITE_URL),
   title: "Cael · @satigrafia — Fotografia, audiovisual e direção criativa",
   description:
     "Fotógrafo, videomaker e designer em Ribeirão Preto – SP. Ensaios, videoclipes, cobertura de eventos, identidade visual e, nos bastidores, sites e sistemas com IA.",

@@ -209,7 +209,7 @@ export default function Hero() {
                 src="/portfolio/cael-camera.jpg"
                 alt="Cael segurando uma câmera Canon na frente do rosto"
                 fill
-                priority
+                preload
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 className="lowkey object-cover"
               />
