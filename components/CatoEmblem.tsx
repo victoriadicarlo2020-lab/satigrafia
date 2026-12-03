@@ -80,8 +80,8 @@ export default function CatoEmblem({ variant = "link", sizeClassName = "size-64 
           <defs>
             <path id={ringId} d="M100,100 m-84,0 a84,84 0 1,1 168,0 a84,84 0 1,1 -168,0" />
           </defs>
-          <circle cx="100" cy="100" r="97" fill="none" stroke="rgba(245,158,11,0.25)" strokeWidth="0.6" />
-          <circle cx="100" cy="100" r="72" fill="none" stroke="rgba(245,158,11,0.18)" strokeWidth="0.6" strokeDasharray="2 4" />
+          <circle cx="100" cy="100" r="97" fill="none" stroke="rgba(245,184,0,0.25)" strokeWidth="0.6" />
+          <circle cx="100" cy="100" r="72" fill="none" stroke="rgba(245,184,0,0.18)" strokeWidth="0.6" strokeDasharray="2 4" />
           <text className="fill-amber/80 font-mono text-[9.2px] uppercase tracking-[0.32em] transition-colors group-hover:fill-amber">
             <textPath href={`#${ringId}`} textLength="524" lengthAdjust="spacing">{RING_TEXT}</textPath>
           </text>

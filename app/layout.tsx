@@ -20,15 +20,17 @@ const code = JetBrains_Mono({
   weight: ["400", "500"],
 });
 
+export const viewport = { themeColor: "#0a0a0c" };
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Cael · @satigrafia — Fotografia, audiovisual e direção criativa",
+  title: "Cael · @satigrafia — Design que dirige a lente, o som e o código",
   description:
-    "Fotógrafo, videomaker e designer em Ribeirão Preto – SP. Ensaios, videoclipes, cobertura de eventos, identidade visual e, nos bastidores, sites e sistemas com IA.",
+    "Direção de arte, audiovisual de cinema e engenharia web em Ribeirão Preto – SP. Pôsteres, videoclipes, ensaios, identidade visual, sites, sistemas e IA para marcas, artistas e eventos.",
   openGraph: {
     title: "Cael · @satigrafia",
     description:
-      "Fotografia, audiovisual e direção criativa em Ribeirão Preto – SP.",
+      "Design que dirige a lente, o som e o código. Ribeirão Preto – SP.",
     images: ["/portfolio/cael-camera.jpg"],
     locale: "pt_BR",
     type: "website",

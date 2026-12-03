@@ -19,8 +19,8 @@ export function whatsappLink(message: string) {
 }
 
 export const NAV_LINKS = [
-  { href: "#trabalhos", label: "Trabalhos" },
-  { href: "#bastidores", label: "Sites & IA" },
-  { href: "#sobre", label: "Sobre" },
-  { href: "#contato", label: "Contato" },
+  { href: "#posters", label: "Design & Posters" },
+  { href: "#direcao", label: "Direção & Vídeo" },
+  { href: "#web", label: "Web & IA" },
+  { href: "#trajetoria", label: "Trajetória" },
 ];
