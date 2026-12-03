@@ -1,13 +1,27 @@
 import type { ReactNode, SVGProps } from "react";
 
-/** Rótulo de seção no estilo ficha técnica: "02 — Trabalhos" */
+/** Rótulo de seção no estilo ficha técnica: "[02] — Selected Works" */
 export function SectionLabel({ index, children }: { index: string; children: ReactNode }) {
   return (
-    <p className="mb-5 flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-muted">
-      <span className="text-amber">{index}</span>
+    <p className="mb-6 flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-muted">
+      <span className="text-amber">[{index}]</span>
       <span className="h-px w-8 bg-line" />
       {children}
     </p>
+  );
+}
+
+/** Marcas "+" nos quatro cantos de uma seção (o pai precisa ser `relative`). */
+export function Crosshairs({ className = "" }: { className?: string }) {
+  const pos = ["left-0 top-0 -translate-x-1/2 -translate-y-1/2", "right-0 top-0 translate-x-1/2 -translate-y-1/2", "left-0 bottom-0 -translate-x-1/2 translate-y-1/2", "right-0 bottom-0 translate-x-1/2 translate-y-1/2"];
+  return (
+    <div aria-hidden className={`pointer-events-none absolute inset-0 ${className}`}>
+      {pos.map((p) => (
+        <svg key={p} viewBox="0 0 16 16" className={`absolute size-4 text-muted/60 ${p}`}>
+          <path d="M8 0v16M0 8h16" stroke="currentColor" strokeWidth="1" />
+        </svg>
+      ))}
+    </div>
   );
 }
 

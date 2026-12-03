@@ -1,12 +1,14 @@
-// Ponte entre componentes: as pílulas do Hero mandam o Portfólio filtrar.
-import type { CategoryId } from "./projects";
+// Ponte entre componentes: cases e cards de triagem pré-selecionam o serviço do orçamento.
+import type { ServiceId } from "@/data/curatedWorks";
 
-export const FILTER_EVENT = "satigrafia:filter";
+export const PRESELECT_EVENT = "satigrafia:preselect";
 
-export function goToCategory(id: CategoryId) {
-  window.dispatchEvent(new CustomEvent<CategoryId>(FILTER_EVENT, { detail: id }));
+export function preselectService(id: ServiceId) {
+  window.dispatchEvent(new CustomEvent<ServiceId>(PRESELECT_EVENT, { detail: id }));
+  scrollToId("orcamento");
+}
+
+export function scrollToId(id: string) {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  document
-    .getElementById("trabalhos")
-    ?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
 }

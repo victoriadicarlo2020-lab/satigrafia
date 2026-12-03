@@ -1,31 +1,35 @@
-import Header from "@/components/Header";
+import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
-import Portfolio from "@/components/Portfolio";
-import Backstage from "@/components/Backstage";
-import About from "@/components/About";
+import GridDivider from "@/components/GridDivider";
+import PosterShowcase from "@/components/PosterShowcase";
+import SelectedWorks from "@/components/SelectedWorks";
+import TechSystems from "@/components/TechSystems";
+import Manifesto from "@/components/Manifesto";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import { CustomCursor } from "@/components/interactions";
 
 export default function Home() {
   return (
     <>
-      <Header />
+      <Navbar />
       <main>
-        {/* 1. Foto & audiovisual em primeiro lugar */}
+        {/* 1. Posicionamento + CTA */}
         <Hero />
-        {/* Faixa de transição: double marquee ligado à rolagem */}
-        <Marquee />
-        {/* 2. Vitrine com filtros + lightbox */}
-        <Portfolio />
-        {/* 3. Diferencial: desenvolvimento full-stack */}
-        <Backstage />
-        {/* 4. Trajetória + direcionamento para a Cato Mídias */}
-        <About />
-        {/* 5. Seletor de serviço → WhatsApp */}
+        <GridDivider />
+        {/* 2. Vitrine 01 — peças individuais com lightbox e ficha técnica */}
+        <PosterShowcase />
+        {/* 3. Vitrine 02 — 4 cases com drawer e pré-seleção do orçamento */}
+        <SelectedWorks />
+        {/* 4. Sites, sistemas & IA */}
+        <TechSystems />
+        {/* 5. Manifesto + linha do tempo */}
+        <Manifesto />
+        {/* 6. Triagem Cael × Cato + gerador de orçamento no WhatsApp */}
         <Contact />
       </main>
       <Footer />
+      <CustomCursor />
     </>
   );
 }
