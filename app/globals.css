@@ -60,6 +60,11 @@ body {
   -webkit-text-stroke: 1px color-mix(in srgb, var(--color-paper) 70%, transparent);
 }
 
+/* Fade nas pontas do marquee */
+.mask-fade-x {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

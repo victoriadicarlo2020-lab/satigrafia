@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import GridDivider from "@/components/GridDivider";
+import Marquee from "@/components/Marquee";
 import PosterShowcase from "@/components/PosterShowcase";
 import SelectedWorks from "@/components/SelectedWorks";
 import TechSystems from "@/components/TechSystems";
@@ -16,7 +16,8 @@ export default function Home() {
       <main>
         {/* 1. Posicionamento + CTA */}
         <Hero />
-        <GridDivider />
+        {/* Faixa dupla: linha de cima para a esquerda, de baixo para a direita */}
+        <Marquee />
         {/* 2. Vitrine 01 — peças individuais com lightbox e ficha técnica */}
         <PosterShowcase />
         {/* 3. Vitrine 02 — 4 cases com drawer e pré-seleção do orçamento */}
